@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 BACKEND_URL = "http://localhost:8083"
 MATERIALS_JSON_FILE_PATH = "materials.json"
 TESTS_JSON_FILE_PATH = "tests.json"
-DELAY_BETWEEN_REQUESTS = 0.2
+DELAY_BETWEEN_REQUESTS = 1.5
 
 class DataUploader:
     def __init__(self, base_url: str):
@@ -90,7 +90,7 @@ class DataUploader:
         logger.error(f"❌ Не удалось отправить материал после {retry_count} попыток: {material_data['title']}")
         return False
 
-    def process_materials(self, json_file_path: str, delay: float = 0.5) -> Tuple[int, int]:
+    def process_materials(self, json_file_path: str, delay: float = 5) -> Tuple[int, int]:
         data = self.parse_materials_json(json_file_path)
 
         if not data:
@@ -206,7 +206,7 @@ class DataUploader:
         logger.error(f"❌ Не удалось отправить тест после {retry_count} попыток: {test_data['title']}")
         return False
 
-    def process_tests(self, json_file_path: str, delay: float = 0.5) -> Tuple[int, int, List[str]]:
+    def process_tests(self, json_file_path: str, delay: float = 5) -> Tuple[int, int, List[str]]:
         tests = self.parse_tests_json(json_file_path)
 
         if not tests:
@@ -252,7 +252,7 @@ class DataUploader:
 
         return success, failed, failed_tests
 
-    def upload_all(self, materials_file: str, tests_file: str, delay: float = 0.5) -> None:
+    def upload_all(self, materials_file: str, tests_file: str, delay: float = 5) -> None:
         logger.info("🚀 ЗАПУСК СКРИПТА ДЛЯ ЗАГРУЗКИ ДАННЫХ")
         logger.info("=" * 60)
 
@@ -318,7 +318,6 @@ def main():
     uploader.upload_all(
         materials_file=MATERIALS_JSON_FILE_PATH,
         tests_file=TESTS_JSON_FILE_PATH,
-        delay=DELAY_BETWEEN_REQUESTS
     )
 
 if __name__ == "__main__":
